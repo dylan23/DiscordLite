@@ -1,0 +1,466 @@
+:root {
+  --lite-bg: url("https://discordlite.local/background.webp");
+  --lite-tint: rgba(8, 8, 12, 0.70);
+  --lite-panel: rgba(8, 8, 12, 0.45);
+}
+
+html, body {
+  background:
+    linear-gradient(var(--lite-tint), var(--lite-tint)),
+    var(--lite-bg) center 25% / cover no-repeat,
+    #0d0d0f !important;
+}
+
+html, body, .theme-dark, .theme-darker, .theme-midnight, .theme-light {
+  --background-primary: transparent !important;
+  --background-secondary: var(--lite-panel) !important;
+  --background-secondary-alt: var(--lite-panel) !important;
+  --background-tertiary: var(--lite-panel) !important;
+  --background-base-lowest: transparent !important;
+  --background-base-lower: transparent !important;
+  --background-base-low: var(--lite-panel) !important;
+  --background-surface-high: var(--lite-panel) !important;
+  --bg-base-primary: transparent !important;
+  --bg-base-secondary: var(--lite-panel) !important;
+  --bg-base-tertiary: var(--lite-panel) !important;
+  --chat-background-default: transparent !important;
+  --app-frame-background: transparent !important;
+  --bg-overlay-chat: transparent !important;
+  --bg-overlay-app-frame: transparent !important;
+}
+
+nav[aria-label="Servers sidebar"],
+nav[aria-label="Servers"],
+[class*="guilds_"] {
+  display: none !important;
+}
+
+li:has(> * a[href="/store"]), li:has(a[href="/store"]),
+li:has(a[href="/shop"]),
+li:has(a[href*="quest"]),
+a[href="/store"], a[href="/shop"], a[href*="quest"] {
+  display: none !important;
+}
+
+form [class^="buttons_"],
+form [class^="attachWrapper_"],
+[aria-label="Send a gift"],
+[aria-label="Open GIF picker"],
+[aria-label="Open sticker picker"],
+[aria-label="Add Emoji"],
+[aria-label="Apps"],
+.app-launcher-entrypoint,
+.expression-picker-chat-input-button,
+[class*="stickerSuggestions"],
+[class*="expression-suggestions"] {
+  display: none !important;
+}
+
+[aria-label="Inbox"],
+[aria-label="Help"],
+div[class^="bar_"] > [class^="title_"] {
+  display: none !important;
+}
+
+section[aria-label="User status and settings"] {
+  display: none !important;
+}
+
+nav[aria-label="Private channels"] [class^="searchBar_"],
+ul[aria-label="Direct Messages"] li:has(a[href="/channels/@me"]),
+ul[aria-label="Direct Messages"] li:has(a[href="/message-requests"]),
+ul[aria-label="Direct Messages"] > :has([aria-label="Create Message"]),
+[aria-label="Resize Sidebar"] {
+  display: none !important;
+}
+
+div[class^="sidebar_"]:has(nav[aria-label="Private channels"]) {
+  position: fixed !important;
+  top: 4px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: 300px !important;
+  min-width: 0 !important;
+  height: 30px !important;
+  max-height: none !important;
+  overflow: hidden !important;
+  z-index: 1000 !important;
+  border-radius: 10px !important;
+  background: rgba(10, 10, 14, 0.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+div[class^="sidebar_"]:has(nav[aria-label="Private channels"])::before {
+  content: "Messages \25BE";
+  display: block;
+  flex: 0 0 30px;
+  line-height: 30px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ddd;
+  letter-spacing: 0.5px;
+}
+div[class^="sidebar_"]:has(nav[aria-label="Private channels"]):hover,
+div[class^="sidebar_"]:has(nav[aria-label="Private channels"]):focus-within {
+  height: min(70vh, 420px) !important;
+}
+div[class^="sidebar_"]:has(nav[aria-label="Private channels"]) [class^="sidebarList_"] {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+[class*="nowPlayingColumn"],
+a[href*="support.discord.com"],
+[class*="premiumPromo"],
+[class*="upsell"],
+[class*="nitroUpsell"] {
+  display: none !important;
+}
+
+div[class^="wrapper_"]:has(> [class*="callContainer_"]),
+[class*="callContainer_"],
+[class*="callContainer_"] [class^="root_"],
+[class*="callContainer_"] [class^="videoControls_"] {
+  background: transparent !important;
+}
+
+[class^="chat_"]:has(> div > [class*="callContainer_"]),
+[class^="chat_"]:has([class*="callContainer_"]) {
+  position: relative !important;
+}
+div[class^="wrapper_"]:has(> [class*="callContainer_"]) {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 50 !important;
+  pointer-events: none !important;
+}
+div[class^="wrapper_"]:has(> [class*="callContainer_"]) * {
+  pointer-events: none !important;
+}
+
+div[class^="wrapper_"]:has(> [class*="callContainer_"]) [class*="callContainer_"] [class^="wrapper_"]:has(> [class*="callAvatarMaskContainer_"]),
+div[class^="wrapper_"]:has(> [class*="callContainer_"]) [class*="callContainer_"] [class*="bottomControls_"],
+div[class^="wrapper_"]:has(> [class*="callContainer_"]) [class*="callContainer_"] [class*="bottomControls_"] * {
+  pointer-events: auto !important;
+}
+
+[class*="callContainer_"] [class*="topControls_"] {
+  display: none !important;
+}
+
+[class*="callContainer_"] [class*="bottomControls_"] {
+  opacity: 0 !important;
+
+  transition: opacity 0.2s ease 5s !important;
+}
+[class*="callContainer_"]:hover [class*="bottomControls_"],
+[class*="callContainer_"] [class*="bottomControls_"]:hover {
+  transition-delay: 0s !important;
+}
+[class*="callContainer_"]:hover [class*="bottomControls_"],
+[class*="callContainer_"] [class*="bottomControls_"]:hover,
+
+body:not(.dl-in-call) [class*="callContainer_"] [class*="bottomControls_"] {
+  opacity: 1 !important;
+}
+[class*="callContainer_"] [class^="buttonSection_"] {
+  background: rgba(10, 10, 14, 0.7) !important;
+}
+
+[class*="voiceCallWrapper"] [class^="border_"] {
+  filter: hue-rotate(218deg) saturate(1.6) !important;
+}
+
+#dl-hangup {
+  position: fixed !important;
+  top: 40px;
+  right: 16px;
+  z-index: 2000;
+  width: 96px;
+  height: 128px;
+  padding: 0;
+  border: none;
+  background: transparent url("https://discordlite.local/hangup.png") center / contain no-repeat;
+  cursor: pointer;
+}
+#dl-hangup:hover { filter: brightness(1.15); transform: scale(1.05); }
+#dl-hangup.no-icon {
+  width: auto;
+  height: 36px;
+  padding: 0 14px;
+  background: #d22d39;
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+}
+#dl-hangup[hidden] { display: none !important; }
+
+#dl-callbar {
+  position: fixed;
+  top: 52px;
+  right: 120px;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+#dl-callbar[hidden] { display: none !important; }
+#dl-callbar button {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: rgba(10, 10, 14, 0.85);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+#dl-callbar button:hover { background: #2a2a30; }
+#dl-callbar button.on { background: #d22d39; border-color: #d22d39; }
+#dl-callbar button.on:hover { background: #ff3b47; }
+#dl-callbar button:disabled { opacity: 0.4; cursor: default; }
+
+#dl-callbar .dl-volpop {
+  position: absolute;
+  top: 0;
+  right: 58px;
+  width: 64px;
+  height: 230px;
+  padding: 10px 0;
+  box-sizing: border-box;
+  border: 2px solid #fff;
+  border-radius: 12px;
+  background: rgba(10, 10, 14, 0.92);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  font: 700 13px Consolas, monospace;
+  color: #fff;
+}
+#dl-callbar .dl-volpop[hidden] { display: none; }
+#dl-callbar .dl-volpop input {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 24px;
+  height: 160px;
+  accent-color: #d22d39;
+  cursor: pointer;
+}
+#dl-callbar .dl-volhint { font: 9px Consolas, monospace; color: #cfcfcf; }
+
+#dl-incoming {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3000;
+  width: min(380px, 80vw);
+  aspect-ratio: 1300 / 1215;
+}
+#dl-incoming[hidden] { display: none !important; }
+#dl-incoming .dl-pickup {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+  background: transparent center / contain no-repeat;
+}
+#dl-incoming .dl-pickup:hover { filter: brightness(1.12); }
+#dl-incoming .dl-decline {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(10, 10, 14, 0.85);
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+#dl-incoming .dl-decline:hover { background: #d22d39; }
+
+#dl-logout {
+  position: fixed;
+  top: calc(4px + min(70vh, 420px) - 42px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 276px;
+  height: 32px;
+  z-index: 1001;
+  display: none;
+  border: none;
+  border-radius: 6px;
+  background: #d22d39;
+  color: #fff;
+  font: 700 13px/32px Consolas, monospace;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+#dl-logout:hover { background: #ff3b47; }
+
+body.dl-menu-open #dl-logout { display: block; }
+body.dl-menu-open div[class^="sidebar_"]:has(nav[aria-label="Private channels"]) {
+  height: min(70vh, 420px) !important;
+  padding-bottom: 46px !important;
+}
+div[class^="sidebar_"]:has(nav[aria-label="Private channels"]) {
+  padding-bottom: 46px !important;
+  box-sizing: border-box !important;
+}
+div[class^="sidebar_"]:has(nav[aria-label="Private channels"]):not(:hover):not(:focus-within) {
+  padding-bottom: 0 !important;
+}
+
+html:has(form[class*="authBox_"]),
+html:has(form[class*="authBox_"]) body,
+html:has(form[class*="authBox_"]) [class^="wrapper_"] {
+  background: #000 !important;
+}
+html:has(form[class*="authBox_"]) [class*="artwork_"],
+html:has(form[class*="authBox_"]) [class*="logoWithText_"],
+html:has(form[class*="authBox_"]) canvas {
+  display: none !important;
+}
+form[class*="authBox_"] {
+  background: #000 !important;
+  box-shadow: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  width: auto !important;
+  min-width: 0 !important;
+  padding: 24px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  gap: 28px !important;
+  font-family: Consolas, monospace !important;
+}
+form[class*="authBox_"]::before {
+  content: "";
+  flex: 0 0 150px;
+  width: 150px;
+  height: 150px;
+  background: url("https://discordlite.local/loginlogo.png") center / contain no-repeat;
+}
+form[class*="authBox_"] * {
+  font-family: Consolas, monospace !important;
+}
+
+form[class*="authBox_"] [class^="stack_"] > :not([class*="mainLoginContainer"]),
+form[class*="authBox_"] [class*="qrLogin"],
+form[class*="authBox_"] [class*="verticalSeparator"],
+form[class*="authBox_"] [class*="mainLoginContainer"] > [class^="header_"],
+form[class*="authBox_"] h1,
+form[class*="authBox_"] [class*="mobilePasskeyButton"],
+form[class*="authBox_"] [class*="mainLoginContainer"] label {
+  display: none !important;
+}
+form[class*="authBox_"] [class*="mainLoginContainer"] {
+  width: 330px !important;
+  position: relative !important;
+  padding-bottom: 28px !important;
+}
+form[class*="authBox_"] [class*="mainLoginContainer"] [class*="marginTop20"] { margin-top: 0 !important; }
+form[class*="authBox_"] [class*="marginBottom20"] { margin-bottom: 8px !important; }
+
+form[class*="authBox_"] [class*="inputWrapper_"],
+form[class*="authBox_"] [class^="control_"] > div:has(input[type="password"]) {
+  background: #000 !important;
+  border: 2px solid #fff !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+form[class*="authBox_"] [class^="control_"] [class^="input_"],
+form[class*="authBox_"] [class^="control_"] > div {
+  background: #000 !important;
+  border-radius: 0 !important;
+}
+form[class*="authBox_"] input {
+  background: #000 !important;
+  color: #fff !important;
+  caret-color: #fff !important;
+  border: none !important;
+  border-radius: 0 !important;
+  font-size: 13px !important;
+  height: 36px !important;
+  padding: 0 10px !important;
+}
+form[class*="authBox_"] input::placeholder { color: #cfcfcf !important; opacity: 1 !important; font-family: Consolas, monospace !important; }
+form[class*="authBox_"] [aria-label="View Password"],
+form[class*="authBox_"] [aria-label="Hide Password"] { color: #fff !important; background: transparent !important; }
+
+form[class*="authBox_"] button[type="submit"] {
+  background: #000 !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 0 !important;
+  margin-top: 14px !important;
+  height: 34px !important;
+  min-height: 0 !important;
+}
+form[class*="authBox_"] button[type="submit"]:hover { background: #fff !important; color: #000 !important; }
+form[class*="authBox_"] button[type="submit"] span {
+  font-size: 0 !important;
+}
+form[class*="authBox_"] button[type="submit"] span::after {
+  content: "LOG IN";
+  font: 700 13px Consolas, monospace;
+  letter-spacing: 0.5px;
+}
+
+form[class*="authBox_"] button[class*="textButton"] { color: #fff !important; }
+form[class*="authBox_"] button[class*="textButton"] span { font-size: 0 !important; }
+form[class*="authBox_"] button[class*="textButton"]:hover span::after { text-decoration: underline; }
+form[class*="authBox_"] div[class*="marginBottom20"][class*="marginTop4"] > button[class*="textButton"] {
+  position: absolute !important;
+  right: 0 !important;
+  bottom: 0 !important;
+}
+form[class*="authBox_"] div[class*="marginBottom20"][class*="marginTop4"] > button[class*="textButton"] span::after {
+  content: "FORGOT PASSWORD?";
+  font: 12px Consolas, monospace;
+  color: #fff;
+}
+form[class*="authBox_"] span[class*="needAccount"] { display: none !important; }
+form[class*="authBox_"] [class*="smallRegisterLink"] button {
+  position: absolute !important;
+  left: 0 !important;
+  bottom: 0 !important;
+}
+form[class*="authBox_"] [class*="smallRegisterLink"] button span::after {
+  content: "SIGN UP";
+  font: 12px Consolas, monospace;
+  color: #fff;
+}
+
+form[class*="authBox_"] [class*="error"] { color: #fff !important; }
+
+[class*="avatarDecoration"],
+[class*="profileEffects"],
+[class*="nameplate"],
+[class*="clanTag"],
+[class*="chipletContainer"] {
+  display: none !important;
+}
+
+#app-mount,
+[class*="appMount"],
+[class*="app_"],
+[class*="bg_"],
+[class*="layers_"],
+[class*="baseLayer"],
+[class*="container__"][class*="base_"] {
+  background: transparent !important;
+}

@@ -1,0 +1,7 @@
+bin/
+obj/
+out/
+*.log
+quarantine.bat
+diag.bat
+PROMPT*.md
